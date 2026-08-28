@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Аттрактор Лоренца</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+<script>
+  // Переменные аттрактора
+  t = 0;
+  d = 5e-4;
+
+  draw = _ => {
+    // Создаём холст при первом кадре
+    t++ || createCanvas(800, 800);
+
+    // Синий фон
+    background(0, 0, 255);
+
+    // Жёлтые точки
+    stroke(255, 255, 0);
+
+    // ---- Рисуем аттрактор с увеличением в 2 раза ----
+    push();               // сохраняем текущую матрицу
+    scale(2);             // масштабируем всё вдвое
+
+    // Интегрируем систему Лоренца и рисуем точки
+    for (x = y = z = 9, i = 3e4; i--; 
+      point(
+        (q = x * (e = sin(t * PI / 20 - x * x / 99 + i % 9) + 1) + 89) * 
+          cos(k = z / 59 - e / 29 + t * PI / 480 + i % 9 * 8) + 200,
+        200 - (q + 60 * cos(k / 2)) * sin(k)
+      )
+    ) {
+      [x, y, z] = [
+        x + 9 * (y - x) * d,
+        y + (x * (28 - z) - y) * d,
+        z + (x * y - z - z) * d
+      ];
+    }
+
+    pop();                // восстанавливаем матрицу (убираем масштаб)
+
+    // ---- Надпись в правом нижнем углу ----
+    fill(255);            // белый цвет текста
+    noStroke();           // без обводки
+    textSize(18);
+    textAlign(RIGHT, BOTTOM);
+    text("Автор кода @yuruyurau", width - 15, height - 15);
+  };
+</script>
+</body>
+</html>
